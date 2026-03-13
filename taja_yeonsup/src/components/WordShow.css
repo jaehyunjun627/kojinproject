@@ -1,0 +1,29 @@
+.word-show {
+  position: relative;
+  border: 2px solid rgba(255, 84, 190, 0.34);
+  border-radius: 14px;
+  padding: 20px 18px;
+  text-align: center;
+  font-size: clamp(2rem, 4vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgba(12, 17, 38, 0.88);
+  box-shadow:
+    0 0 0 1px rgba(108, 224, 255, 0.16) inset,
+    0 0 28px rgba(255, 84, 190, 0.12);
+}
+
+.word-show--game1 {
+  color: #ffde59;
+  text-shadow:
+    0 0 10px rgba(255, 222, 89, 0.55),
+    0 0 24px rgba(255, 84, 190, 0.24);
+}
+
+.word-show--game2 {
+  color: #79f9ff;
+  text-shadow:
+    0 0 10px rgba(121, 249, 255, 0.46),
+    0 0 18px rgba(91, 134, 255, 0.28);
+}

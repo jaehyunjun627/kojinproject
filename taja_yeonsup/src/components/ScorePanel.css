@@ -1,0 +1,30 @@
+.score-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.score-panel__item {
+  border: 2px solid rgba(108, 224, 255, 0.28);
+  border-radius: 16px;
+  padding: 18px 20px;
+  background: rgba(12, 17, 38, 0.92);
+  box-shadow:
+    0 0 0 1px rgba(255, 74, 200, 0.14) inset,
+    0 0 22px rgba(25, 188, 255, 0.08);
+}
+
+.score-panel__label {
+  display: block;
+  margin-bottom: 8px;
+  color: #7fdcff;
+  font-size: 0.84rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.score-panel__value {
+  font-size: 1.5rem;
+  color: #fff7fb;
+}

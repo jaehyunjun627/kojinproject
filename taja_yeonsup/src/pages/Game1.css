@@ -1,0 +1,71 @@
+.card--play {
+  display: grid;
+  gap: 20px;
+}
+
+.game1-card {
+  overflow: hidden;
+}
+
+.game1-stage {
+  position: relative;
+  min-height: 320px;
+  overflow: hidden;
+  border: 2px dashed rgba(108, 224, 255, 0.2);
+  border-radius: 16px;
+  background:
+    linear-gradient(180deg, rgba(13, 20, 47, 0.7) 0%, rgba(9, 11, 24, 0.92) 100%);
+}
+
+.game1-stage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 18%),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 34px,
+      rgba(108, 224, 255, 0.04) 34px 35px
+    );
+  pointer-events: none;
+}
+
+.game1-word {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: min(80%, 420px);
+  transform: translateX(-50%);
+  animation: game1-fall var(--fall-duration, 5s) linear forwards;
+}
+
+.game1-word .word-show {
+  width: 100%;
+}
+
+.game1-explosion {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  transform: translate(-50%, -50%);
+  image-rendering: pixelated;
+  pointer-events: none;
+  z-index: 2;
+}
+
+@keyframes game1-fall {
+  from {
+    top: -12%;
+    opacity: 0.7;
+  }
+
+  20% {
+    opacity: 1;
+  }
+
+  to {
+    top: calc(100% - 104px);
+    opacity: 1;
+  }
+}

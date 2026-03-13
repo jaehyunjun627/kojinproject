@@ -1,0 +1,89 @@
+.game2-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.game2-card {
+  min-height: 240px;
+}
+
+.grid-board {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 6px;
+  padding: 18px;
+  border: 2px solid rgba(108, 224, 255, 0.28);
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgba(10, 15, 34, 0.96) 0%, rgba(8, 10, 22, 0.96) 100%);
+  box-shadow:
+    0 0 0 1px rgba(255, 74, 200, 0.14) inset,
+    0 0 28px rgba(23, 189, 255, 0.12);
+}
+
+.grid-board::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.grid-board.is-cleared::after {
+  opacity: 1;
+  background:
+    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.92) 0 2px, transparent 3px),
+    radial-gradient(circle at 75% 28%, rgba(255, 224, 125, 0.95) 0 2px, transparent 3px),
+    radial-gradient(circle at 38% 74%, rgba(108, 224, 255, 0.95) 0 2px, transparent 3px),
+    radial-gradient(circle at 64% 70%, rgba(255, 102, 217, 0.95) 0 2px, transparent 3px);
+  animation: grid-clear-flash 1.2s steps(6, end) infinite;
+}
+
+.grid-board__cell {
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 6px;
+  background: rgba(27, 38, 70, 0.82);
+}
+
+.grid-board__cell.is-filled {
+  background: linear-gradient(180deg, #7b61ff 0%, #3b82f6 100%);
+  box-shadow:
+    0 0 10px rgba(123, 97, 255, 0.45),
+    0 0 14px rgba(59, 130, 246, 0.22);
+}
+
+.grid-board.is-cleared .grid-board__cell {
+  border-color: rgba(255, 245, 157, 0.4);
+  background: linear-gradient(180deg, #fff7a8 0%, #ffd84d 100%);
+  box-shadow:
+    0 0 10px rgba(255, 232, 92, 0.5),
+    0 0 18px rgba(255, 214, 10, 0.35);
+}
+
+@keyframes grid-clear-flash {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px rgba(255, 74, 200, 0.14) inset,
+      0 0 28px rgba(23, 189, 255, 0.12);
+    filter: saturate(1);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(255, 248, 137, 0.26) inset,
+      0 0 36px rgba(255, 248, 137, 0.4);
+    filter: saturate(1.45);
+  }
+}
+
+@media (max-width: 768px) {
+  .game2-layout {
+    grid-template-columns: 1fr;
+  }
+}

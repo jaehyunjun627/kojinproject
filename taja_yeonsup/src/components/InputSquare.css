@@ -1,0 +1,39 @@
+.input-square {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+}
+
+.input-square input {
+  width: 100%;
+  min-height: 54px;
+  border: 2px solid rgba(108, 224, 255, 0.38);
+  border-radius: 12px;
+  padding: 14px 16px;
+  background: rgba(8, 12, 30, 0.95);
+  color: #f7f4ff;
+  font-size: 1.15rem;
+  text-align: center;
+  box-shadow:
+    0 0 0 1px rgba(255, 74, 200, 0.22) inset,
+    0 0 18px rgba(108, 224, 255, 0.08);
+}
+
+.input-square input::placeholder {
+  color: #7f8fd8;
+  text-align: center;
+}
+
+.input-square input:focus {
+  outline: none;
+  border-color: rgba(255, 85, 194, 0.78);
+  box-shadow:
+    0 0 0 1px rgba(255, 74, 200, 0.4) inset,
+    0 0 18px rgba(255, 85, 194, 0.18);
+}
+
+@media (max-width: 768px) {
+  .input-square {
+    grid-template-columns: 1fr;
+  }
+}
